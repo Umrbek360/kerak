@@ -1,0 +1,3105 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oson Market - Kiyimlar va Maishiy Texnika</title>
+    
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'GA_MEASUREMENT_ID');
+    </script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: white;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .search-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .search-input {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 8px 15px;
+            border: 2px solid #667eea;
+            border-radius: 6px;
+            background: white;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        .sort-container {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .sort-select {
+            padding: 8px 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            background: white;
+            cursor: pointer;
+        }
+        
+        .lang-select, .currency-select, .admin-btn {
+            padding: 10px 20px;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .lang-select:hover, .currency-select:hover {
+            background: #667eea;
+            color: white;
+        }
+        
+        .admin-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+        }
+        
+        .admin-btn:hover {
+            background: #764ba2;
+        }
+        
+        .welcome-message {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 24px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+        
+        .username {
+            font-weight: bold;
+            font-size: 28px;
+        }
+        
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .category-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        
+        .category-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+        
+        .category-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .products-section {
+            display: none;
+        }
+        
+        .products-section.active {
+            display: block;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .product-prices {
+            margin: 15px 0;
+        }
+        
+        .original-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 16px;
+        }
+        
+        .current-price {
+            font-size: 24px;
+            color: #667eea;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+        
+        .discount-badge {
+            display: inline-block;
+            background: #ff4757;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+        
+        .bonus-badge {
+            display: inline-block;
+            background: #ffa502;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+        
+        .buy-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        
+        .buy-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .back-btn {
+            padding: 12px 30px;
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+        
+        .back-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+        
+        .admin-panel {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .admin-panel.active {
+            display: block;
+        }
+        
+        .admin-panel h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+        
+        .admin-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .admin-tab {
+            padding: 12px 25px;
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.3s;
+        }
+        
+        .admin-tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+        
+        .admin-tab:hover {
+            color: #667eea;
+        }
+        
+        .admin-section {
+            display: none;
+        }
+        
+        .admin-section.active {
+            display: block;
+        }
+        
+        .admin-form {
+            display: grid;
+            gap: 20px;
+            max-width: 700px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .form-group label {
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+        
+        .form-group input, .form-group select {
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .products-list {
+            display: grid;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .product-list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s;
+        }
+        
+        .product-list-item:hover {
+            border-color: #667eea;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .product-list-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .product-list-icon {
+            font-size: 35px;
+        }
+        
+        .product-list-details {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .product-list-name {
+            font-weight: bold;
+            color: #333;
+            font-size: 16px;
+        }
+        
+        .product-list-price {
+            color: #667eea;
+            font-weight: 600;
+        }
+        
+        .product-list-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .edit-btn, .delete-btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .edit-btn {
+            background: #667eea;
+            color: white;
+        }
+        
+        .edit-btn:hover {
+            background: #5568d3;
+        }
+        
+        .delete-btn {
+            background: #ff4757;
+            color: white;
+        }
+        
+        .delete-btn:hover {
+            background: #e84118;
+        }
+        
+        .success-message {
+            background: #10ac84;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .success-message.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            position: relative;
+        }
+        
+        .modal-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 20px 20px 0 0;
+        }
+        
+        .modal-content h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+        
+        .modal-content input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+        }
+        
+        .cart-btn {
+            background: #ff4757;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin-left: 15px;
+        }
+        
+        .cart-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .cart-count {
+            background: white;
+            color: #ff4757;
+            border-radius: 50%;
+            padding: 2px 8px;
+            font-size: 14px;
+            margin-left: 5px;
+        }
+        
+        .cart-modal .modal-content {
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-item-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .cart-item-icon {
+            font-size: 40px;
+        }
+        
+        .cart-total {
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .checkout-btn {
+            width: 100%;
+            padding: 15px;
+            background: #10ac84;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .checkout-btn:hover {
+            background: #0e9770;
+            transform: scale(1.02);
+        }
+        
+        .empty-cart {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+        
+        .remove-btn {
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .payment-method {
+            padding: 20px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+        }
+        
+        .payment-method:hover, .payment-method.selected {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+        
+        .payment-method img {
+            width: 60px;
+            height: 40px;
+            object-fit: contain;
+            margin-bottom: 10px;
+        }
+        
+        .payment-method h4 {
+            margin: 10px 0 5px 0;
+            color: #333;
+        }
+        
+        .payment-method p {
+            font-size: 12px;
+            color: #666;
+            margin: 0;
+        }
+        
+        .payment-form {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .payment-form.active {
+            display: block;
+        }
+        
+        .delivery-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .delivery-option {
+            padding: 25px;
+            border: 2px solid #ddd;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+            position: relative;
+        }
+        
+        .delivery-option:hover, .delivery-option.selected {
+            border-color: #667eea;
+            background: #f8f9ff;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.2);
+        }
+        
+        .delivery-option-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+        
+        .delivery-option-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .delivery-option-description {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .delivery-option-price {
+            font-size: 18px;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .delivery-option-time {
+            font-size: 12px;
+            color: #10ac84;
+            margin-top: 5px;
+        }
+        
+        .delivery-form {
+            display: none;
+            margin-top: 25px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border: 2px solid #e9ecef;
+        }
+        
+        .delivery-form.active {
+            display: block;
+        }
+        
+        .address-form {
+            display: grid;
+            gap: 20px;
+            max-width: 600px;
+        }
+        
+        .address-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .pickup-locations {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .pickup-location {
+            padding: 20px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+        }
+        
+        .pickup-location:hover, .pickup-location.selected {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+        
+        .pickup-location-name {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .pickup-location-address {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .pickup-location-hours {
+            font-size: 12px;
+            color: #10ac84;
+        }
+        
+        .delivery-summary {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .delivery-summary h4 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding: 5px 0;
+        }
+        
+        .summary-total {
+            border-top: 2px solid #667eea;
+            padding-top: 10px;
+            font-weight: bold;
+            font-size: 18px;
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="header-top">
+                <div class="logo">🛒 Oson Market</div>
+                <div class="controls">
+                    <select class="lang-select" id="langSelect">
+                        <option value="uz">🇺🇿 O'zbek</option>
+                        <option value="ru">🇷🇺 Русский</option>
+                        <option value="en">🇬🇧 English</option>
+                    </select>
+                    <select class="currency-select" id="currencySelect">
+                        <option value="uzs">UZS</option>
+                        <option value="rub">RUB</option>
+                        <option value="usd">USD</option>
+                    </select>
+                    <button class="cart-btn" onclick="showCart()">
+                        🛒 <span data-key="cart">Savat</span> <span class="cart-count" id="cartCount">0</span>
+                    </button>
+                    <button class="admin-btn" onclick="showBuyerPanel()">Account</button>
+                    <button class="admin-btn" onclick="showAdminPanel()">Admin Panel</button>
+                    <button class="admin-btn" onclick="logout()" style="background: #ff4757;">Chiqish</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="welcome-message">
+            <div id="welcomeText">Salom <span class="username" id="username">Foydalanuvchi</span>!</div>
+            <div style="margin-top: 10px; font-size: 18px;" id="welcomeSubtext">Oson Market'ga xush kelibsiz! Quyidagilardan birini tanlang:</div>
+        </div>
+
+        <div id="mainSection">
+            <div class="categories">
+                <div class="category-card" onclick="showProducts('clothes')">
+                    <div class="category-icon">👕</div>
+                    <div class="category-title" data-key="clothes">Kiyimlar</div>
+                </div>
+                <div class="category-card" onclick="showProducts('appliances')">
+                    <div class="category-icon">📱</div>
+                    <div class="category-title" data-key="appliances">Maishiy Texnika</div>
+                </div>
+                <div class="category-card" onclick="showProducts('other')">
+                    <div class="category-icon">🎁</div>
+                    <div class="category-title" data-key="other">Boshqa Buyumlar</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="products-section" id="productsSection">
+            <button class="back-btn" onclick="showMain()" data-key="back">Orqaga</button>
+            
+            <div class="search-container">
+                <input type="text" class="search-input" id="searchInput" placeholder="Mahsulot qidirish..." onkeyup="searchProducts()" data-key="searchPlaceholder">
+                <div class="filter-buttons">
+                    <button class="filter-btn active" onclick="filterByPrice('all')" data-key="allPrices">Barchasi</button>
+                    <button class="filter-btn" onclick="filterByPrice('low')" data-key="lowPrice">Arzon</button>
+                    <button class="filter-btn" onclick="filterByPrice('medium')" data-key="mediumPrice">O'rta</button>
+                    <button class="filter-btn" onclick="filterByPrice('high')" data-key="highPrice">Qimmat</button>
+                </div>
+            </div>
+            
+            <div class="sort-container">
+                <label data-key="sortBy">Saralash:</label>
+                <select class="sort-select" id="sortSelect" onchange="sortProducts()">
+                    <option value="name" data-key="sortByName">Nomi bo'yicha</option>
+                    <option value="price-low" data-key="sortByPriceLow">Narx: Pastdan yuqoriga</option>
+                    <option value="price-high" data-key="sortByPriceHigh">Narx: Yuqoridan pastga</option>
+                    <option value="discount" data-key="sortByDiscount">Chegirma bo'yicha</option>
+                </select>
+            </div>
+            
+            <div class="products-grid" id="productsGrid"></div>
+        </div>
+
+        <div class="admin-panel" id="buyerPanel">
+            <h2>Mening Accountim</h2>
+            <button class="back-btn" onclick="hideBuyerPanel()" data-key="back">Orqaga</button>
+            
+            <div class="buyer-stats">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px;">
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; text-align: center;">
+                        <h3 style="color: #667eea; margin-bottom: 10px;">Ism</h3>
+                        <p style="font-size: 20px; font-weight: bold; color: #333;" id="userName">-</p>
+                    </div>
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; text-align: center;">
+                        <h3 style="color: #667eea; margin-bottom: 10px;">Email</h3>
+                        <p style="font-size: 16px; font-weight: bold; color: #333;" id="userEmail">-</p>
+                    </div>
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; text-align: center;">
+                        <h3 style="color: #667eea; margin-bottom: 10px;">Buyurtmalar</h3>
+                        <p style="font-size: 24px; font-weight: bold; color: #333;" id="userOrders">0</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="admin-tabs">
+                <button class="admin-tab active" onclick="switchBuyerTab('stats')">Ma'lumotlar</button>
+                <button class="admin-tab" onclick="switchBuyerTab('products')">Buyurtmalar</button>
+            </div>
+            
+            <div class="admin-section active" id="buyerStatsSection">
+                <div id="buyerStatsContent"></div>
+            </div>
+            
+            <div class="admin-section" id="buyerProductsSection">
+                <h3 style="color: #667eea; margin-bottom: 15px;">Mening Buyurtmalarim</h3>
+                <div class="products-list" id="buyerProductsList"></div>
+            </div>
+        </div>
+
+        <div class="admin-panel" id="adminPanel">
+            <h2 data-key="adminTitle">Admin Panel</h2>
+            <button class="back-btn" onclick="hideAdminPanel()" data-key="back">Orqaga</button>
+            
+            <div class="success-message" id="successMessage"></div>
+            
+            <div class="admin-tabs">
+                <button class="admin-tab active" onclick="switchAdminTab('add')" data-key="addProductTab">Mahsulot Qo'shish</button>
+                <button class="admin-tab" onclick="switchAdminTab('manage')" data-key="manageProductsTab">Mahsulotlarni Boshqarish</button>
+            </div>
+            
+            <div class="admin-section active" id="addSection">
+                <div class="admin-form">
+                    <div class="form-group">
+                        <label data-key="productNameLabel">Mahsulot nomi:</label>
+                        <input type="text" id="productName" placeholder="Masalan: Telefon" data-key="prodNamePlaceholder">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label data-key="categoryLabel">Kategoriya:</label>
+                        <select id="productCategory">
+                            <option value="clothes" data-key="clothes">Kiyimlar</option>
+                            <option value="appliances" data-key="appliances">Maishiy Texnika</option>
+                            <option value="other" data-key="other">Boshqa Buyumlar</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label data-key="imageLabel">Mahsulot rasmi:</label>
+                        <input type="file" id="productImage" accept="image/*" onchange="previewImage(this)">
+                        <div id="imagePreview" style="margin-top: 10px; display: none;">
+                            <img id="previewImg" style="max-width: 100px; max-height: 100px; border-radius: 8px;">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label data-key="priceLabel">Narxi (UZS):</label>
+                        <input type="number" id="productPrice" placeholder="500000">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label data-key="discountLabel">Chegirma (%):</label>
+                        <input type="number" id="productDiscount" placeholder="0-100" min="0" max="100">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label data-key="bonusLabel">Bonus (%):</label>
+                        <input type="number" id="productBonus" placeholder="0-50" min="0" max="50">
+                    </div>
+                    
+                    <button class="admin-btn" onclick="addProduct()" data-key="addProduct">Mahsulot Qo'shish</button>
+                </div>
+            </div>
+            
+            <div class="admin-section" id="manageSection">
+                <div class="form-group" style="max-width: 300px;">
+                    <label data-key="filterLabel">Kategoriya bo'yicha filter:</label>
+                    <select id="filterCategory" onchange="filterProducts()">
+                        <option value="all" data-key="allCategories">Barchasi</option>
+                        <option value="clothes" data-key="clothes">Kiyimlar</option>
+                        <option value="appliances" data-key="appliances">Maishiy Texnika</option>
+                        <option value="other" data-key="other">Boshqa Buyumlar</option>
+                    </select>
+                </div>
+                <div class="products-list" id="productsList"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="authModal">
+        <div class="modal-content" style="max-width: 450px;">
+            <h3 data-key="welcomeToMarket" style="margin-bottom: 20px;">Oson Market'ga xush kelibsiz!</h3>
+            
+            <div id="loginSection">
+                <h4 data-key="loginTitle" style="color: #667eea; margin-bottom: 15px;">Kirish</h4>
+                <div class="form-group">
+                    <label data-key="emailLabel">Gmail:</label>
+                    <input type="email" id="loginEmail" placeholder="example@gmail.com" data-key="emailPlaceholder">
+                </div>
+                <div class="form-group">
+                    <label data-key="passwordLabel">Parol:</label>
+                    <input type="password" id="loginPassword" placeholder="••••••" data-key="passwordPlaceholder">
+                </div>
+                <div style="color: red; font-size: 14px; margin: 10px 0; display: none;" id="loginErrorMsg" data-key="loginErrorMsg">Email yoki parol noto'g'ri!</div>
+                <button class="admin-btn" onclick="loginUser()" data-key="loginBtn" style="width: 100%;">Kirish</button>
+                <p style="text-align: center; margin-top: 15px; color: #666;">
+                    <span data-key="noAccount">Hisobingiz yo'qmi?</span> 
+                    <a href="#" onclick="showRegister(); return false;" style="color: #667eea; font-weight: bold;" data-key="registerLink">Ro'yxatdan o'tish</a>
+                </p>
+            </div>
+            
+            <div id="registerSection" style="display: none;">
+                <h4 data-key="registerTitle" style="color: #667eea; margin-bottom: 15px;">Ro'yxatdan O'tish</h4>
+                <div class="form-group">
+                    <label data-key="nameLabel">Ism:</label>
+                    <input type="text" id="registerName" placeholder="Ismingiz" data-key="namePlaceholder">
+                </div>
+                <div class="form-group">
+                    <label data-key="emailLabel">Gmail:</label>
+                    <input type="email" id="registerEmail" placeholder="example@gmail.com" data-key="emailPlaceholder">
+                </div>
+                <div class="form-group">
+                    <label data-key="passwordLabel">Parol:</label>
+                    <input type="password" id="registerPassword" placeholder="••••••" data-key="passwordPlaceholder">
+                </div>
+                <div class="form-group">
+                    <label data-key="confirmPasswordLabel">Parolni tasdiqlang:</label>
+                    <input type="password" id="registerConfirmPassword" placeholder="••••••" data-key="confirmPasswordPlaceholder">
+                </div>
+                <div style="color: red; font-size: 14px; margin: 10px 0; display: none;" id="registerErrorMsg"></div>
+                <button class="admin-btn" onclick="registerUser()" data-key="registerBtn" style="width: 100%;">Ro'yxatdan O'tish</button>
+                <p style="text-align: center; margin-top: 15px; color: #666;">
+                    <span data-key="haveAccount">Hisobingiz bormi?</span> 
+                    <a href="#" onclick="showLogin(); return false;" style="color: #667eea; font-weight: bold;" data-key="loginLink">Kirish</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="modal" id="adminLoginModal">
+        <div class="modal-content">
+            <h3 data-key="adminLogin">Admin Kirish</h3>
+            <div class="form-group">
+                <label data-key="usernameLabel">Login:</label>
+                <input type="text" id="adminUsername" placeholder="admin" data-key="usernamePlaceholder">
+            </div>
+            <div class="form-group">
+                <label data-key="passwordLabel">Parol:</label>
+                <input type="password" id="adminPassword" placeholder="••••••" data-key="passwordPlaceholder">
+            </div>
+            <div style="color: red; font-size: 14px; margin: 10px 0; display: none;" id="loginError" data-key="loginError">Login yoki parol noto'g'ri!</div>
+            <button class="admin-btn" onclick="loginAdmin()" data-key="login">Kirish</button>
+            <button class="back-btn" onclick="closeAdminLogin()" data-key="cancel" style="margin-top: 10px;">Bekor qilish</button>
+        </div>
+    </div>
+
+    <div class="modal cart-modal" id="cartModal">
+        <div class="modal-content">
+            <h3 data-key="cartTitle">Savatingiz</h3>
+            <div id="cartItems"></div>
+            <div class="cart-total" id="cartTotal"></div>
+            <button class="checkout-btn" onclick="showDeliveryModal()" data-key="checkout">Buyurtma Berish</button>
+            <button class="back-btn" onclick="closeCart()" data-key="back" style="margin-top: 10px;">Orqaga</button>
+        </div>
+    </div>
+
+    <div class="modal" id="deliveryModal">
+        <div class="modal-content" style="max-width: 800px;">
+            <h3 data-key="deliveryTitle">Yetkazib Berish Usulini Tanlang</h3>
+            
+            <div class="delivery-options">
+                <div class="delivery-option" onclick="selectDeliveryMethod('home')">
+                    <div class="delivery-option-icon">🚚</div>
+                    <div class="delivery-option-title" data-key="homeDelivery">Uyga Yetkazib Berish</div>
+                    <div class="delivery-option-description" data-key="homeDeliveryDesc">Mahsulotlarni to'g'ridan-to'g'ri uyingizga yetkazib beramiz</div>
+                    <div class="delivery-option-price" id="homeDeliveryPrice">15,000 so'm</div>
+                    <div class="delivery-option-time" data-key="homeDeliveryTime">1-2 kun</div>
+                </div>
+                
+                <div class="delivery-option" onclick="selectDeliveryMethod('pickup')">
+                    <div class="delivery-option-icon">🏪</div>
+                    <div class="delivery-option-title" data-key="storePickup">Do'kondan Olib Ketish</div>
+                    <div class="delivery-option-description" data-key="storePickupDesc">Mahsulotlarni eng yaqin do'konimizdan o'zingiz olib ketasiz</div>
+                    <div class="delivery-option-price" data-key="freePickup">Bepul</div>
+                    <div class="delivery-option-time" data-key="pickupTime">Hozir</div>
+                </div>
+                
+                <div class="delivery-option" onclick="selectDeliveryMethod('express')">
+                    <div class="delivery-option-icon">⚡</div>
+                    <div class="delivery-option-title" data-key="expressDelivery">Tezkor Yetkazib Berish</div>
+                    <div class="delivery-option-description" data-key="expressDeliveryDesc">Bir kunda tezkor yetkazib berish xizmati</div>
+                    <div class="delivery-option-price" id="expressDeliveryPrice">25,000 so'm</div>
+                    <div class="delivery-option-time" data-key="expressDeliveryTime">24 soat</div>
+                </div>
+            </div>
+            
+            <!-- Uyga yetkazib berish formasi -->
+            <div class="delivery-form" id="homeDeliveryForm">
+                <h4 data-key="deliveryAddressTitle">Yetkazib Berish Manzili</h4>
+                <div class="address-form">
+                    <div class="address-row">
+                        <div class="form-group">
+                            <label data-key="regionLabel">Viloyat:</label>
+                            <select id="deliveryRegion" onchange="updateDeliveryCost()">
+                                <option value="tashkent" data-key="tashkent">Toshkent</option>
+                                <option value="samarkand" data-key="samarkand">Samarqand</option>
+                                <option value="bukhara" data-key="bukhara">Buxoro</option>
+                                <option value="namangan" data-key="namangan">Namangan</option>
+                                <option value="andijan" data-key="andijan">Andijon</option>
+                                <option value="fergana" data-key="fergana">Farg'ona</option>
+                                <option value="kashkadarya" data-key="kashkadarya">Qashqadaryo</option>
+                                <option value="surkhandarya" data-key="surkhandarya">Surxondaryo</option>
+                                <option value="khorezm" data-key="khorezm">Xorazm</option>
+                                <option value="navoi" data-key="navoi">Navoiy</option>
+                                <option value="jizzakh" data-key="jizzakh">Jizzax</option>
+                                <option value="sirdarya" data-key="sirdarya">Sirdaryo</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label data-key="districtLabel">Tuman/Shahar:</label>
+                            <input type="text" id="deliveryDistrict" placeholder="Tuman yoki shahar nomi" data-key="districtPlaceholder">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label data-key="streetLabel">Ko'cha va uy raqami:</label>
+                        <input type="text" id="deliveryStreet" placeholder="Ko'cha nomi, uy raqami" data-key="streetPlaceholder">
+                    </div>
+                    <div class="address-row">
+                        <div class="form-group">
+                            <label data-key="phoneLabel">Telefon raqam:</label>
+                            <input type="tel" id="deliveryPhone" placeholder="+998901234567" data-key="phonePlaceholder">
+                        </div>
+                        <div class="form-group">
+                            <label data-key="deliveryDateLabel">Yetkazib berish sanasi:</label>
+                            <input type="date" id="deliveryDate" min="">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label data-key="deliveryTimeLabel">Yetkazib berish vaqti:</label>
+                        <select id="deliveryTime">
+                            <option value="morning" data-key="morning">Ertalab (9:00-12:00)</option>
+                            <option value="afternoon" data-key="afternoon">Tushdan keyin (12:00-17:00)</option>
+                            <option value="evening" data-key="evening">Kechqurun (17:00-21:00)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label data-key="notesLabel">Qo'shimcha eslatma:</label>
+                        <textarea id="deliveryNotes" placeholder="Yetkazib berish haqida qo'shimcha ma'lumot" data-key="notesPlaceholder" rows="3"></textarea>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Do'kondan olish formasi -->
+            <div class="delivery-form" id="pickupForm">
+                <h4 data-key="pickupLocationTitle">Do'kon Manzilini Tanlang</h4>
+                <div class="pickup-locations">
+                    <div class="pickup-location" onclick="selectPickupLocation('tashkent-center')">
+                        <div class="pickup-location-name">Toshkent Markaziy Do'kon</div>
+                        <div class="pickup-location-address">Chilonzor tumani, Bunyodkor ko'chasi, 12-uy</div>
+                        <div class="pickup-location-hours">Ish vaqti: 9:00-22:00</div>
+                    </div>
+                    <div class="pickup-location" onclick="selectPickupLocation('tashkent-north')">
+                        <div class="pickup-location-name">Toshkent Shimoliy Do'kon</div>
+                        <div class="pickup-location-address">Mirzo Ulug'bek tumani, Amir Temur ko'chasi, 45-uy</div>
+                        <div class="pickup-location-hours">Ish vaqti: 9:00-22:00</div>
+                    </div>
+                    <div class="pickup-location" onclick="selectPickupLocation('samarkand')">
+                        <div class="pickup-location-name">Samarqand Do'kon</div>
+                        <div class="pickup-location-address">Registon maydoni yonida, Navoiy ko'chasi, 8-uy</div>
+                        <div class="pickup-location-hours">Ish vaqti: 9:00-21:00</div>
+                    </div>
+                    <div class="pickup-location" onclick="selectPickupLocation('bukhara')">
+                        <div class="pickup-location-name">Buxoro Do'kon</div>
+                        <div class="pickup-location-address">Po-i-Kalyan yonida, Bahouddin Naqshband ko'chasi, 15-uy</div>
+                        <div class="pickup-location-hours">Ish vaqti: 9:00-21:00</div>
+                    </div>
+                </div>
+                <div class="form-group" style="margin-top: 20px;">
+                    <label data-key="pickupDateLabel">Olib ketish sanasi:</label>
+                    <input type="date" id="pickupDate" min="">
+                </div>
+                <div class="form-group">
+                    <label data-key="pickupTimeLabel">Olib ketish vaqti:</label>
+                    <select id="pickupTime">
+                        <option value="morning" data-key="morning">Ertalab (9:00-12:00)</option>
+                        <option value="afternoon" data-key="afternoon">Tushdan keyin (12:00-17:00)</option>
+                        <option value="evening" data-key="evening">Kechqurun (17:00-21:00)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Tezkor yetkazib berish formasi -->
+            <div class="delivery-form" id="expressDeliveryForm">
+                <h4 data-key="expressDeliveryTitle">Tezkor Yetkazib Berish</h4>
+                <p data-key="expressDeliveryDesc">Tezkor yetkazib berish faqat Toshkent shahri bo'ylab amalga oshiriladi.</p>
+                <div class="address-form">
+                    <div class="form-group">
+                        <label data-key="expressAddressLabel">To'liq manzil:</label>
+                        <input type="text" id="expressAddress" placeholder="Toshkent shahri, tuman, ko'cha, uy raqami" data-key="expressAddressPlaceholder">
+                    </div>
+                    <div class="address-row">
+                        <div class="form-group">
+                            <label data-key="expressPhoneLabel">Telefon raqam:</label>
+                            <input type="tel" id="expressPhone" placeholder="+998901234567" data-key="phonePlaceholder">
+                        </div>
+                        <div class="form-group">
+                            <label data-key="expressTimeLabel">Yetkazib berish vaqti:</label>
+                            <select id="expressTime">
+                                <option value="asap" data-key="asap">Imkon qadar tezroq</option>
+                                <option value="morning" data-key="morning">Ertalab (9:00-12:00)</option>
+                                <option value="afternoon" data-key="afternoon">Tushdan keyin (12:00-17:00)</option>
+                                <option value="evening" data-key="evening">Kechqurun (17:00-21:00)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Yetkazib berish xulosa -->
+            <div class="delivery-summary" id="deliverySummary">
+                <h4 data-key="deliverySummaryTitle">Yetkazib Berish Xulosasi</h4>
+                <div class="summary-row">
+                    <span data-key="productsTotal">Mahsulotlar:</span>
+                    <span id="productsTotalPrice">0 so'm</span>
+                </div>
+                <div class="summary-row">
+                    <span data-key="deliveryCost">Yetkazib berish:</span>
+                    <span id="deliveryCostPrice">0 so'm</span>
+                </div>
+                <div class="summary-row summary-total">
+                    <span data-key="totalAmount">Jami:</span>
+                    <span id="totalAmountPrice">0 so'm</span>
+                </div>
+            </div>
+            
+            <button class="admin-btn" onclick="proceedToPayment()" style="width: 100%; margin-top: 20px;" data-key="proceedToPayment">To'lovga O'tish</button>
+            <button class="back-btn" onclick="closeDeliveryModal()" data-key="back" style="margin-top: 10px;">Orqaga</button>
+        </div>
+    </div>
+
+    <div class="modal" id="paymentModal">
+        <div class="modal-content" style="max-width: 600px;">
+            <h3 data-key="paymentTitle">To'lov Usulini Tanlang</h3>
+            
+            <div class="payment-methods">
+                <div class="payment-method" onclick="selectPaymentMethod('paypal')">
+                    <div style="font-size: 40px; margin-bottom: 10px;">💳</div>
+                    <h4>PayPal</h4>
+                    <p>Xalqaro to'lov</p>
+                </div>
+                <div class="payment-method" onclick="selectPaymentMethod('click')">
+                    <div style="font-size: 40px; margin-bottom: 10px;">📱</div>
+                    <h4>Click</h4>
+                    <p>O'zbekiston</p>
+                </div>
+                <div class="payment-method" onclick="selectPaymentMethod('payme')">
+                    <div style="font-size: 40px; margin-bottom: 10px;">💰</div>
+                    <h4>Payme</h4>
+                    <p>O'zbekiston</p>
+                </div>
+                <div class="payment-method" onclick="selectPaymentMethod('cash')">
+                    <div style="font-size: 40px; margin-bottom: 10px;">💵</div>
+                    <h4>Naqd Pul</h4>
+                    <p>Yetkazib berishda</p>
+                </div>
+            </div>
+            
+            <div class="payment-form" id="paypalForm">
+                <h4>PayPal To'lov</h4>
+                <p>PayPal orqali to'lov qilish uchun quyidagi tugmani bosing:</p>
+                <button class="admin-btn" onclick="processPayPalPayment()" style="width: 100%;">PayPal orqali to'lash</button>
+            </div>
+            
+            <div class="payment-form" id="clickForm">
+                <h4>Click To'lov</h4>
+                <div class="form-group">
+                    <label>Telefon raqam:</label>
+                    <input type="tel" id="clickPhone" placeholder="+998901234567">
+                </div>
+                <button class="admin-btn" onclick="processClickPayment()" style="width: 100%;">Click orqali to'lash</button>
+            </div>
+            
+            <div class="payment-form" id="paymeForm">
+                <h4>Payme To'lov</h4>
+                <div class="form-group">
+                    <label>Telefon raqam:</label>
+                    <input type="tel" id="paymePhone" placeholder="+998901234567">
+                </div>
+                <button class="admin-btn" onclick="processPaymePayment()" style="width: 100%;">Payme orqali to'lash</button>
+            </div>
+            
+            <div class="payment-form" id="cashForm">
+                <h4>Naqd Pul To'lov</h4>
+                <p>Mahsulot yetkazib berilganda naqd pul bilan to'laysiz.</p>
+                <div class="form-group">
+                    <label>Manzil:</label>
+                    <input type="text" id="deliveryAddress" placeholder="To'liq manzilingiz">
+                </div>
+                <button class="admin-btn" onclick="processCashPayment()" style="width: 100%;">Naqd pul bilan to'lash</button>
+            </div>
+            
+            <button class="back-btn" onclick="closePaymentModal()" data-key="back" style="margin-top: 20px;">Orqaga</button>
+        </div>
+    </div>
+
+    <script>
+        const translations = {
+            uz: {
+                welcome: "Salom",
+                welcomeSub: "Oson Market'ga xush kelibsiz! Quyidagilardan birini tanlang:",
+                clothes: "Kiyimlar",
+                appliances: "Maishiy Texnika",
+                other: "Boshqa Buyumlar",
+                back: "Orqaga",
+                buy: "Sotib olish",
+                discount: "Chegirma",
+                bonus: "Bonus",
+                adminTitle: "Admin Panel",
+                addProduct: "Mahsulot Qo'shish",
+                prodNamePlaceholder: "Mahsulot nomi",
+                enterName: "Ismingizni kiriting",
+                namePlaceholder: "Ismingiz",
+                continue: "Davom etish",
+                cart: "Savat",
+                cartTitle: "Savatingiz",
+                checkout: "Buyurtma Berish",
+                total: "Jami",
+                remove: "O'chirish",
+                emptyCart: "Savat bo'sh",
+                orderSuccess: "Buyurtma muvaffaqiyatli qabul qilindi!",
+                addedToCart: "Savatga qo'shildi!",
+                addProductTab: "Mahsulot Qo'shish",
+                manageProductsTab: "Mahsulotlarni Boshqarish",
+                productNameLabel: "Mahsulot nomi:",
+                categoryLabel: "Kategoriya:",
+                iconLabel: "Icon (emoji):",
+                imageLabel: "Mahsulot rasmi:",
+                priceLabel: "Narxi (UZS):",
+                discountLabel: "Chegirma (%):",
+                bonusLabel: "Bonus (%):",
+                filterLabel: "Kategoriya bo'yicha filter:",
+                allCategories: "Barchasi",
+                edit: "Tahrirlash",
+                delete: "O'chirish",
+                productAdded: "Mahsulot muvaffaqiyatli qo'shildi!",
+                productDeleted: "Mahsulot o'chirildi!",
+                fillAllFields: "Iltimos, barcha maydonlarni to'ldiring!",
+                confirmDelete: "Mahsulotni o'chirishni tasdiqlaysizmi?",
+                buyerLogin: "Account Kirish",
+                buyerTitle: "Account Panel",
+                statsTab: "Statistika",
+                viewProductsTab: "Mahsulotlarni Ko'rish",
+                adminLogin: "Admin Kirish",
+                usernameLabel: "Login:",
+                passwordLabel: "Parol:",
+                usernamePlaceholder: "admin",
+                passwordPlaceholder: "••••••",
+                login: "Kirish",
+                cancel: "Bekor qilish",
+                loginError: "Login yoki parol noto'g'ri!",
+                welcomeToMarket: "Oson Market'ga xush kelibsiz!",
+                loginTitle: "Kirish",
+                registerTitle: "Ro'yxatdan O'tish",
+                emailLabel: "Gmail:",
+                emailPlaceholder: "example@gmail.com",
+                nameLabel: "Ism:",
+                confirmPasswordLabel: "Parolni tasdiqlang:",
+                confirmPasswordPlaceholder: "••••••",
+                loginBtn: "Kirish",
+                registerBtn: "Ro'yxatdan O'tish",
+                noAccount: "Hisobingiz yo'qmi?",
+                registerLink: "Ro'yxatdan o'tish",
+                haveAccount: "Hisobingiz bormi?",
+                loginLink: "Kirish",
+                loginErrorMsg: "Email yoki parol noto'g'ri!",
+                registerSuccess: "Ro'yxatdan o'tish muvaffaqiyatli! Endi kirish mumkin.",
+                emailExists: "Bu email allaqachon ro'yxatdan o'tgan!",
+                passwordMismatch: "Parollar mos kelmaydi!",
+                invalidEmail: "To'g'ri Gmail manzilini kiriting!",
+                fillAllFieldsReg: "Iltimos, barcha maydonlarni to'ldiring!",
+                searchPlaceholder: "Mahsulot qidirish...",
+                allPrices: "Barchasi",
+                lowPrice: "Arzon",
+                mediumPrice: "O'rta",
+                highPrice: "Qimmat",
+                sortBy: "Saralash:",
+                sortByName: "Nomi bo'yicha",
+                sortByPriceLow: "Narx: Pastdan yuqoriga",
+                sortByPriceHigh: "Narx: Yuqoridan pastga",
+                sortByDiscount: "Chegirma bo'yicha",
+                paymentTitle: "To'lov Usulini Tanlang",
+                paypalTitle: "PayPal To'lov",
+                clickTitle: "Click To'lov",
+                paymeTitle: "Payme To'lov",
+                cashTitle: "Naqd Pul To'lov",
+                phoneLabel: "Telefon raqam:",
+                addressLabel: "Manzil:",
+                phonePlaceholder: "+998901234567",
+                addressPlaceholder: "To'liq manzilingiz",
+                deliveryTitle: "Yetkazib Berish Usulini Tanlang",
+                homeDelivery: "Uyga Yetkazib Berish",
+                homeDeliveryDesc: "Mahsulotlarni to'g'ridan-to'g'ri uyingizga yetkazib beramiz",
+                homeDeliveryTime: "1-2 kun",
+                storePickup: "Do'kondan Olib Ketish",
+                storePickupDesc: "Mahsulotlarni eng yaqin do'konimizdan o'zingiz olib ketasiz",
+                freePickup: "Bepul",
+                pickupTime: "Hozir",
+                expressDelivery: "Tezkor Yetkazib Berish",
+                expressDeliveryDesc: "Bir kunda tezkor yetkazib berish xizmati",
+                expressDeliveryTime: "24 soat",
+                deliveryAddressTitle: "Yetkazib Berish Manzili",
+                regionLabel: "Viloyat:",
+                tashkent: "Toshkent",
+                samarkand: "Samarqand",
+                bukhara: "Buxoro",
+                namangan: "Namangan",
+                andijan: "Andijon",
+                fergana: "Farg'ona",
+                kashkadarya: "Qashqadaryo",
+                surkhandarya: "Surxondaryo",
+                khorezm: "Xorazm",
+                navoi: "Navoiy",
+                jizzakh: "Jizzax",
+                sirdarya: "Sirdaryo",
+                districtLabel: "Tuman/Shahar:",
+                districtPlaceholder: "Tuman yoki shahar nomi",
+                streetLabel: "Ko'cha va uy raqami:",
+                streetPlaceholder: "Ko'cha nomi, uy raqami",
+                deliveryDateLabel: "Yetkazib berish sanasi:",
+                deliveryTimeLabel: "Yetkazib berish vaqti:",
+                morning: "Ertalab (9:00-12:00)",
+                afternoon: "Tushdan keyin (12:00-17:00)",
+                evening: "Kechqurun (17:00-21:00)",
+                notesLabel: "Qo'shimcha eslatma:",
+                notesPlaceholder: "Yetkazib berish haqida qo'shimcha ma'lumot",
+                pickupLocationTitle: "Do'kon Manzilini Tanlang",
+                pickupDateLabel: "Olib ketish sanasi:",
+                pickupTimeLabel: "Olib ketish vaqti:",
+                expressDeliveryTitle: "Tezkor Yetkazib Berish",
+                expressDeliveryDesc: "Tezkor yetkazib berish faqat Toshkent shahri bo'ylab amalga oshiriladi.",
+                expressAddressLabel: "To'liq manzil:",
+                expressAddressPlaceholder: "Toshkent shahri, tuman, ko'cha, uy raqami",
+                expressPhoneLabel: "Telefon raqam:",
+                expressTimeLabel: "Yetkazib berish vaqti:",
+                asap: "Imkon qadar tezroq",
+                deliverySummaryTitle: "Yetkazib Berish Xulosasi",
+                productsTotal: "Mahsulotlar:",
+                deliveryCost: "Yetkazib berish:",
+                totalAmount: "Jami:",
+                proceedToPayment: "To'lovga O'tish"
+            },
+            ru: {
+                welcome: "Привет",
+                welcomeSub: "Добро пожаловать в Oson Market! Выберите одну из категорий:",
+                clothes: "Одежда",
+                appliances: "Бытовая Техника",
+                other: "Другие Товары",
+                back: "Назад",
+                buy: "Купить",
+                discount: "Скидка",
+                bonus: "Бонус",
+                adminTitle: "Панель Администратора",
+                addProduct: "Добавить Товар",
+                prodNamePlaceholder: "Название товара",
+                enterName: "Введите ваше имя",
+                namePlaceholder: "Ваше имя",
+                continue: "Продолжить",
+                cart: "Корзина",
+                cartTitle: "Ваша корзина",
+                checkout: "Оформить заказ",
+                total: "Итого",
+                remove: "Удалить",
+                emptyCart: "Корзина пуста",
+                orderSuccess: "Заказ успешно принят!",
+                addedToCart: "Добавлено в корзину!",
+                addProductTab: "Добавить Товар",
+                manageProductsTab: "Управление Товарами",
+                productNameLabel: "Название товара:",
+                categoryLabel: "Категория:",
+                iconLabel: "Иконка (emoji):",
+                imageLabel: "Изображение товара:",
+                priceLabel: "Цена (UZS):",
+                discountLabel: "Скидка (%):",
+                bonusLabel: "Бонус (%):",
+                filterLabel: "Фильтр по категории:",
+                allCategories: "Все",
+                edit: "Редактировать",
+                delete: "Удалить",
+                productAdded: "Товар успешно добавлен!",
+                productDeleted: "Товар удален!",
+                fillAllFields: "Пожалуйста, заполните все поля!",
+                confirmDelete: "Подтвердите удаление товара?",
+                buyerLogin: "Вход в Аккаунт",
+                buyerTitle: "Панель Аккаунта",
+                statsTab: "Статистика",
+                viewProductsTab: "Просмотр Товаров",
+                adminLogin: "Вход Администратора",
+                usernameLabel: "Логин:",
+                passwordLabel: "Пароль:",
+                usernamePlaceholder: "admin",
+                passwordPlaceholder: "••••••",
+                login: "Войти",
+                cancel: "Отмена",
+                loginError: "Неверный логин или пароль!",
+                welcomeToMarket: "Добро пожаловать в Oson Market!",
+                loginTitle: "Вход",
+                registerTitle: "Регистрация",
+                emailLabel: "Gmail:",
+                emailPlaceholder: "example@gmail.com",
+                nameLabel: "Имя:",
+                confirmPasswordLabel: "Подтвердите пароль:",
+                confirmPasswordPlaceholder: "••••••",
+                loginBtn: "Войти",
+                registerBtn: "Зарегистрироваться",
+                noAccount: "Нет аккаунта?",
+                registerLink: "Регистрация",
+                haveAccount: "Есть аккаунт?",
+                loginLink: "Войти",
+                loginErrorMsg: "Неверный email или пароль!",
+                registerSuccess: "Регистрация успешна! Теперь можете войти.",
+                emailExists: "Этот email уже зарегистрирован!",
+                passwordMismatch: "Пароли не совпадают!",
+                invalidEmail: "Введите корректный Gmail адрес!",
+                fillAllFieldsReg: "Пожалуйста, заполните все поля!",
+                searchPlaceholder: "Поиск товаров...",
+                allPrices: "Все",
+                lowPrice: "Дешевые",
+                mediumPrice: "Средние",
+                highPrice: "Дорогие",
+                sortBy: "Сортировка:",
+                sortByName: "По названию",
+                sortByPriceLow: "Цена: по возрастанию",
+                sortByPriceHigh: "Цена: по убыванию",
+                sortByDiscount: "По скидке"
+            },
+            en: {
+                welcome: "Hello",
+                welcomeSub: "Welcome to Oson Market! Choose one of the categories:",
+                clothes: "Clothes",
+                appliances: "Home Appliances",
+                other: "Other Items",
+                back: "Back",
+                buy: "Buy",
+                discount: "Discount",
+                bonus: "Bonus",
+                adminTitle: "Admin Panel",
+                addProduct: "Add Product",
+                prodNamePlaceholder: "Product name",
+                enterName: "Enter your name",
+                namePlaceholder: "Your name",
+                continue: "Continue",
+                cart: "Cart",
+                cartTitle: "Your Cart",
+                checkout: "Checkout",
+                total: "Total",
+                remove: "Remove",
+                emptyCart: "Cart is empty",
+                orderSuccess: "Order successfully placed!",
+                addedToCart: "Added to cart!",
+                addProductTab: "Add Product",
+                manageProductsTab: "Manage Products",
+                productNameLabel: "Product name:",
+                categoryLabel: "Category:",
+                iconLabel: "Icon (emoji):",
+                imageLabel: "Product Image:",
+                priceLabel: "Price (UZS):",
+                discountLabel: "Discount (%):",
+                bonusLabel: "Bonus (%):",
+                filterLabel: "Filter by category:",
+                allCategories: "All",
+                edit: "Edit",
+                delete: "Delete",
+                productAdded: "Product added successfully!",
+                productDeleted: "Product deleted!",
+                fillAllFields: "Please fill all fields!",
+                confirmDelete: "Confirm product deletion?",
+                buyerLogin: "Account Login",
+                buyerTitle: "Account Panel",
+                statsTab: "Statistics",
+                viewProductsTab: "View Products",
+                adminLogin: "Admin Login",
+                usernameLabel: "Username:",
+                passwordLabel: "Password:",
+                usernamePlaceholder: "admin",
+                passwordPlaceholder: "••••••",
+                login: "Login",
+                cancel: "Cancel",
+                loginError: "Invalid username or password!",
+                welcomeToMarket: "Welcome to Oson Market!",
+                loginTitle: "Login",
+                registerTitle: "Register",
+                emailLabel: "Gmail:",
+                emailPlaceholder: "example@gmail.com",
+                nameLabel: "Name:",
+                confirmPasswordLabel: "Confirm Password:",
+                confirmPasswordPlaceholder: "••••••",
+                loginBtn: "Login",
+                registerBtn: "Register",
+                noAccount: "Don't have an account?",
+                registerLink: "Register",
+                haveAccount: "Have an account?",
+                loginLink: "Login",
+                loginErrorMsg: "Invalid email or password!",
+                registerSuccess: "Registration successful! You can now login.",
+                emailExists: "This email is already registered!",
+                passwordMismatch: "Passwords don't match!",
+                invalidEmail: "Please enter a valid Gmail address!",
+                fillAllFieldsReg: "Please fill all fields!",
+                searchPlaceholder: "Search products...",
+                allPrices: "All",
+                lowPrice: "Cheap",
+                mediumPrice: "Medium",
+                highPrice: "Expensive",
+                sortBy: "Sort by:",
+                sortByName: "By name",
+                sortByPriceLow: "Price: Low to High",
+                sortByPriceHigh: "Price: High to Low",
+                sortByDiscount: "By discount"
+            }
+        };
+
+        const exchangeRates = {
+            uzs: 1,
+            rub: 0.0078,
+            usd: 0.000082
+        };
+
+        let currentLang = 'uz';
+        let currentCurrency = 'uzs';
+        let username = 'Foydalanuvchi';
+        let cart = [];
+        let isAdminLoggedIn = false;
+        let registeredUsers = JSON.parse(localStorage.getItem('registeredUsers')) || [];
+        let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+        let currentCategory = '';
+        let filteredProducts = [];
+        let currentPriceFilter = 'all';
+        let selectedDeliveryMethod = '';
+        let selectedPickupLocation = '';
+        let deliveryCost = 0;
+
+        // Admin credentials (in production, this should be on server-side)
+        const adminCredentials = {
+            username: 'admin',
+            password: 'admin123'
+        };
+
+
+        let products = {
+            clothes: [
+                {name: "Ko'ylak", icon: "👔", price: 250000, discount: 20, bonus: 5},
+                {name: "Shimlar", icon: "👖", price: 180000, discount: 15, bonus: 3},
+                {name: "Kurtka", icon: "🧥", price: 450000, discount: 25, bonus: 10},
+                {name: "Oyoq Kiyim", icon: "👟", price: 320000, discount: 30, bonus: 8}
+            ],
+            appliances: [
+                {name: "Televizor", icon: "📺", price: 3500000, discount: 15, bonus: 5},
+                {name: "Muzlatgich", icon: "❄️", price: 4200000, discount: 20, bonus: 10},
+                {name: "Kir Yuvish Mashinasi", icon: "🌀", price: 2800000, discount: 18, bonus: 7},
+                {name: "Mikroto'lqinli Pech", icon: "📻", price: 850000, discount: 12, bonus: 4}
+            ],
+            other: [
+                {name: "Kitob", icon: "📚", price: 45000, discount: 10, bonus: 2},
+                {name: "Soat", icon: "⌚", price: 550000, discount: 25, bonus: 8},
+                {name: "Sumka", icon: "👜", price: 280000, discount: 20, bonus: 5},
+                {name: "O'yinchoq", icon: "🎮", price: 650000, discount: 15, bonus: 6}
+            ]
+        };
+
+        window.onload = function() {
+            // Agar foydalanuvchi avval ro'yxatdan o'tgan bo'lsa, uni avtomatik kiritish
+            if (currentUser) {
+                username = currentUser.name;
+                document.getElementById('username').textContent = username;
+                document.getElementById('welcomeText').innerHTML = 
+                    `${translations[currentLang].welcome} <span class="username">${username}</span>!`;
+            } else {
+                document.getElementById('authModal').classList.add('active');
+            }
+        };
+
+        function setUsername() {
+            const input = document.getElementById('usernameInput').value.trim();
+            if (input) {
+                username = input;
+                document.getElementById('username').textContent = username;
+                document.getElementById('usernameModal').classList.remove('active');
+            }
+        }
+
+        function showLogin() {
+            document.getElementById('loginSection').style.display = 'block';
+            document.getElementById('registerSection').style.display = 'none';
+            document.getElementById('loginErrorMsg').style.display = 'none';
+            document.getElementById('registerErrorMsg').style.display = 'none';
+        }
+
+        function showRegister() {
+            document.getElementById('loginSection').style.display = 'none';
+            document.getElementById('registerSection').style.display = 'block';
+            document.getElementById('loginErrorMsg').style.display = 'none';
+            document.getElementById('registerErrorMsg').style.display = 'none';
+        }
+
+        function validateEmail(email) {
+            const gmailRegex = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+            return gmailRegex.test(email);
+        }
+
+        function registerUser() {
+            if (!checkRateLimit()) return;
+            
+            const name = sanitizeInput(document.getElementById('registerName').value.trim());
+            const email = sanitizeInput(document.getElementById('registerEmail').value.trim());
+            const password = document.getElementById('registerPassword').value.trim();
+            const confirmPassword = document.getElementById('registerConfirmPassword').value.trim();
+            const errorMsg = document.getElementById('registerErrorMsg');
+            const trans = translations[currentLang];
+
+            errorMsg.style.display = 'none';
+
+            // Validatsiya
+            const errors = validateForm({ name, email, password });
+            if (password !== confirmPassword) {
+                errors.push(trans.passwordMismatch);
+            }
+
+            if (errors.length > 0) {
+                errorMsg.textContent = errors.join('\n');
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            if (!validateEmail(email)) {
+                errorMsg.textContent = trans.invalidEmail;
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            const userExists = registeredUsers.find(u => u.email === email);
+            if (userExists) {
+                errorMsg.textContent = trans.emailExists;
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            registeredUsers.push({ name, email, password });
+            localStorage.setItem('registeredUsers', JSON.stringify(registeredUsers));
+            alert(trans.registerSuccess);
+            
+            document.getElementById('registerName').value = '';
+            document.getElementById('registerEmail').value = '';
+            document.getElementById('registerPassword').value = '';
+            document.getElementById('registerConfirmPassword').value = '';
+            
+            showLogin();
+            
+            // Analytics tracking
+            trackEvent('sign_up', {
+                method: 'email'
+            });
+        }
+
+        function loginUser() {
+            if (!checkRateLimit()) return;
+            
+            const email = sanitizeInput(document.getElementById('loginEmail').value.trim());
+            const password = document.getElementById('loginPassword').value.trim();
+            const errorMsg = document.getElementById('loginErrorMsg');
+            const trans = translations[currentLang];
+
+            errorMsg.style.display = 'none';
+
+            // Validatsiya
+            if (!email || !password) {
+                errorMsg.textContent = trans.fillAllFieldsReg;
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            if (!validateEmail(email)) {
+                errorMsg.textContent = trans.invalidEmail;
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            const user = registeredUsers.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                username = user.name;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                document.getElementById('username').textContent = username;
+                document.getElementById('authModal').classList.remove('active');
+                document.getElementById('welcomeText').innerHTML = 
+                    `${trans.welcome} <span class="username">${username}</span>!`;
+                
+                // Analytics tracking
+                trackEvent('login', {
+                    method: 'email'
+                });
+            } else {
+                errorMsg.style.display = 'block';
+                
+                // Analytics tracking
+                trackEvent('login_failed', {
+                    reason: 'invalid_credentials'
+                });
+            }
+        }
+
+        function updateLanguage() {
+            currentLang = document.getElementById('langSelect').value;
+            const trans = translations[currentLang];
+            
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const key = el.getAttribute('data-key');
+                if (trans[key]) {
+                    if (el.tagName === 'INPUT') {
+                        el.placeholder = trans[key];
+                    } else if (el.tagName === 'OPTION') {
+                        el.textContent = trans[key];
+                    } else {
+                        el.textContent = trans[key];
+                    }
+                }
+            });
+
+            document.getElementById('welcomeText').innerHTML = 
+                `${trans.welcome} <span class="username">${username}</span>!`;
+            document.getElementById('welcomeSubtext').textContent = trans.welcomeSub;
+
+            const currentSection = document.querySelector('.products-section.active');
+            if (currentSection) {
+                const category = currentSection.getAttribute('data-category');
+                if (category) {
+                    renderProducts(category);
+                }
+            }
+        }
+
+        function updateCurrency() {
+            currentCurrency = document.getElementById('currencySelect').value;
+            const currentSection = document.querySelector('.products-section.active');
+            if (currentSection) {
+                const category = currentSection.getAttribute('data-category');
+                if (category) {
+                    renderProducts(category);
+                }
+            }
+        }
+
+        function formatPrice(price) {
+            const converted = Math.round(price * exchangeRates[currentCurrency]);
+            const symbol = currentCurrency === 'uzs' ? 'so\'m' : 
+                          currentCurrency === 'rub' ? '₽' : '$';
+            return `${converted.toLocaleString()} ${symbol}`;
+        }
+
+        function showProducts(category) {
+            document.getElementById('mainSection').style.display = 'none';
+            document.getElementById('productsSection').classList.add('active');
+            document.getElementById('productsSection').setAttribute('data-category', category);
+            currentCategory = category;
+            filteredProducts = [...products[category]];
+            renderProducts(category);
+        }
+
+        function renderProducts(category) {
+            const grid = document.getElementById('productsGrid');
+            const trans = translations[currentLang];
+            grid.innerHTML = '';
+            
+            const productsToRender = filteredProducts.length > 0 ? filteredProducts : products[category];
+            
+            productsToRender.forEach((product, index) => {
+                const originalPrice = product.price;
+                const discountedPrice = originalPrice * (1 - product.discount / 100);
+                
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                
+                // Rasm yoki emoji ko'rsatish
+                let imageContent = '';
+                if (product.icon.startsWith('data:image') || product.icon.startsWith('http')) {
+                    imageContent = `<img src="${product.icon}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px 15px 0 0;">`;
+                } else {
+                    imageContent = product.icon;
+                }
+                
+                card.innerHTML = `
+                    <div class="product-image">${imageContent}</div>
+                    <div class="product-info">
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-prices">
+                            <div class="original-price">${formatPrice(originalPrice)}</div>
+                            <div class="current-price">${formatPrice(discountedPrice)}</div>
+                            <span class="discount-badge">${trans.discount} ${product.discount}%</span>
+                            <span class="bonus-badge">${trans.bonus} +${product.bonus}%</span>
+                        </div>
+                        <button class="buy-btn" onclick="addToCart('${category}', ${index})">${trans.buy}</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function addToCart(category, index) {
+            const product = products[category][index];
+            const discountedPrice = product.price * (1 - product.discount / 100);
+            
+            const existingItem = cart.find(item => item.name === product.name && item.category === category);
+            
+            if (existingItem) {
+                existingItem.quantity = (existingItem.quantity || 1) + 1;
+            } else {
+                cart.push({
+                    ...product,
+                    category: category,
+                    finalPrice: discountedPrice,
+                    quantity: 1
+                });
+            }
+            
+            updateCartCount();
+            alert(translations[currentLang].addedToCart);
+            
+            // Analytics tracking
+            trackAddToCart(product.name, category, discountedPrice);
+        }
+
+        function updateCartCount() {
+            const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+            const cartCountElement = document.getElementById('cartCount');
+            if (cartCountElement) {
+                cartCountElement.textContent = totalItems;
+            }
+        }
+
+        function showCart() {
+            const trans = translations[currentLang];
+            const cartItems = document.getElementById('cartItems');
+            
+            if (cart.length === 0) {
+                if (cartItems) {
+                    cartItems.innerHTML = `<div class="empty-cart">${trans.emptyCart}</div>`;
+                }
+                const cartTotalElement = document.getElementById('cartTotal');
+                if (cartTotalElement) {
+                    cartTotalElement.textContent = '';
+                }
+            } else {
+                let total = 0;
+                cartItems.innerHTML = cart.map((item, index) => {
+                    const itemTotal = item.finalPrice * (item.quantity || 1);
+                    total += itemTotal;
+                    return `
+                        <div class="cart-item">
+                            <div class="cart-item-info">
+                                <div class="cart-item-icon">${item.icon}</div>
+                                <div>
+                                    <div style="font-weight: bold;">${item.name}</div>
+                                    <div style="color: #667eea; font-weight: bold;">${formatPrice(item.finalPrice)} x ${item.quantity || 1}</div>
+                                    <div style="color: #333; font-weight: bold;">${formatPrice(itemTotal)}</div>
+                                </div>
+                            </div>
+                            <button class="remove-btn" onclick="removeFromCart(${index})">${trans.remove}</button>
+                        </div>
+                    `;
+                }).join('');
+                
+                const cartTotalElement = document.getElementById('cartTotal');
+                if (cartTotalElement) {
+                    cartTotalElement.textContent = `${trans.total}: ${formatPrice(total)}`;
+                }
+            }
+            
+            const cartModalElement = document.getElementById('cartModal');
+            if (cartModalElement) {
+                cartModalElement.classList.add('active');
+            }
+        }
+
+        function closeCart() {
+            const cartModalElement = document.getElementById('cartModal');
+            if (cartModalElement) {
+                cartModalElement.classList.remove('active');
+            }
+        }
+
+        function removeFromCart(index) {
+            if (index >= 0 && index < cart.length) {
+                cart.splice(index, 1);
+                updateCartCount();
+                showCart();
+            }
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert(translations[currentLang].emptyCart);
+                return;
+            }
+            
+            if (currentUser) {
+                // Buyurtmani localStorage'ga saqlash
+                const userOrders = JSON.parse(localStorage.getItem('userOrders')) || [];
+                const total = cart.reduce((sum, item) => sum + (item.finalPrice * (item.quantity || 1)), 0) + deliveryCost;
+                
+                const newOrder = {
+                    userEmail: currentUser.email,
+                    userName: currentUser.name,
+                    items: [...cart],
+                    total: total,
+                    date: new Date().toISOString(),
+                    status: 'Yangi'
+                };
+                
+                userOrders.push(newOrder);
+                localStorage.setItem('userOrders', JSON.stringify(userOrders));
+                
+                alert(translations[currentLang].orderSuccess + ` ${username}!`);
+                cart = [];
+                updateCartCount();
+                closeCart();
+            } else {
+                alert('Buyurtma berish uchun avval ro\'yxatdan o\'ting!');
+            }
+        }
+
+        function showMain() {
+            document.getElementById('productsSection').classList.remove('active');
+            document.getElementById('mainSection').style.display = 'block';
+        }
+
+        function showBuyerPanel() {
+            // Agar foydalanuvchi ro'yxatdan o'tgan bo'lsa, uning account ma'lumotlarini ko'rsatish
+            if (currentUser) {
+                openBuyerPanel();
+            } else {
+                // Agar ro'yxatdan o'tmagan bo'lsa, avval kirish kerak
+                document.getElementById('authModal').classList.add('active');
+                showLogin();
+            }
+        }
+
+        function showAdminPanel() {
+            document.getElementById('adminLoginModal').classList.add('active');
+        }
+
+
+        function closeAdminLogin() {
+            document.getElementById('adminLoginModal').classList.remove('active');
+            document.getElementById('adminUsername').value = '';
+            document.getElementById('adminPassword').value = '';
+            document.getElementById('loginError').style.display = 'none';
+        }
+
+
+        function loginAdmin() {
+            const enteredUsername = document.getElementById('adminUsername').value.trim();
+            const enteredPassword = document.getElementById('adminPassword').value.trim();
+            
+            if (enteredUsername === adminCredentials.username && 
+                enteredPassword === adminCredentials.password) {
+                isAdminLoggedIn = true;
+                closeAdminLogin();
+                openAdminPanel();
+            } else {
+                document.getElementById('loginError').style.display = 'block';
+            }
+        }
+
+        function openBuyerPanel() {
+            document.getElementById('mainSection').style.display = 'none';
+            document.getElementById('productsSection').classList.remove('active');
+            document.getElementById('buyerPanel').classList.add('active');
+            updateBuyerStats();
+            renderBuyerProductsList();
+        }
+
+        function openAdminPanel() {
+            document.getElementById('mainSection').style.display = 'none';
+            document.getElementById('productsSection').classList.remove('active');
+            document.getElementById('adminPanel').classList.add('active');
+        }
+
+        function hideBuyerPanel() {
+            document.getElementById('buyerPanel').classList.remove('active');
+            document.getElementById('mainSection').style.display = 'block';
+        }
+
+        function hideAdminPanel() {
+            document.getElementById('adminPanel').classList.remove('active');
+            document.getElementById('mainSection').style.display = 'block';
+            isAdminLoggedIn = false;
+        }
+
+        function previewImage(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('previewImg').src = e.target.result;
+                    document.getElementById('imagePreview').style.display = 'block';
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function addProduct() {
+            if (!checkRateLimit()) return;
+            
+            const name = sanitizeInput(document.getElementById('productName').value.trim());
+            const category = document.getElementById('productCategory').value;
+            const price = parseInt(document.getElementById('productPrice').value);
+            const discount = parseInt(document.getElementById('productDiscount').value) || 0;
+            const bonus = parseInt(document.getElementById('productBonus').value) || 0;
+            const imageFile = document.getElementById('productImage').files[0];
+
+            // Validatsiya
+            const errors = validateForm({ name, price });
+            if (discount < 0 || discount > 100) {
+                errors.push('Chegirma 0-100% orasida bo\'lishi kerak');
+            }
+            if (bonus < 0 || bonus > 50) {
+                errors.push('Bonus 0-50% orasida bo\'lishi kerak');
+            }
+
+            if (errors.length > 0) {
+                alert(errors.join('\n'));
+                return;
+            }
+
+            if (name && price) {
+                let imageUrl = '📦'; // default emoji
+                if (imageFile) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        imageUrl = e.target.result;
+                        products[category].push({name, icon: imageUrl, price, discount, bonus});
+                        showSuccessMessage(translations[currentLang].productAdded);
+                        clearForm();
+                        renderProductsList();
+                        
+                        // Analytics tracking
+                        trackEvent('add_product', {
+                            product_name: name,
+                            category: category,
+                            price: price
+                        });
+                    }
+                    reader.readAsDataURL(imageFile);
+                } else {
+                    products[category].push({name, icon: imageUrl, price, discount, bonus});
+                    showSuccessMessage(translations[currentLang].productAdded);
+                    clearForm();
+                    renderProductsList();
+                    
+                    // Analytics tracking
+                    trackEvent('add_product', {
+                        product_name: name,
+                        category: category,
+                        price: price
+                    });
+                }
+            } else {
+                alert(translations[currentLang].fillAllFields);
+            }
+        }
+
+        function clearForm() {
+            document.getElementById('productName').value = '';
+            document.getElementById('productImage').value = '';
+            document.getElementById('productPrice').value = '';
+            document.getElementById('productDiscount').value = '';
+            document.getElementById('productBonus').value = '';
+            document.getElementById('imagePreview').style.display = 'none';
+        }
+
+        function switchBuyerTab(tab) {
+            document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+            
+            if (tab === 'stats') {
+                document.querySelector('[onclick="switchBuyerTab(\'stats\')"]').classList.add('active');
+                document.getElementById('buyerStatsSection').classList.add('active');
+                updateBuyerStats();
+            } else {
+                document.querySelector('[onclick="switchBuyerTab(\'products\')"]').classList.add('active');
+                document.getElementById('buyerProductsSection').classList.add('active');
+                renderBuyerProductsList();
+            }
+        }
+
+        function switchAdminTab(tab) {
+            document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+            
+            if (tab === 'add') {
+                document.querySelector('[onclick="switchAdminTab(\'add\')"]').classList.add('active');
+                document.getElementById('addSection').classList.add('active');
+            } else {
+                document.querySelector('[onclick="switchAdminTab(\'manage\')"]').classList.add('active');
+                document.getElementById('manageSection').classList.add('active');
+                renderProductsList();
+            }
+        }
+
+        function renderProductsList() {
+            const filter = document.getElementById('filterCategory').value;
+            const list = document.getElementById('productsList');
+            const trans = translations[currentLang];
+            list.innerHTML = '';
+            
+            for (let category in products) {
+                if (filter !== 'all' && filter !== category) continue;
+                
+                products[category].forEach((product, index) => {
+                    const item = document.createElement('div');
+                    item.className = 'product-list-item';
+                    item.innerHTML = `
+                        <div class="product-list-info">
+                            <div class="product-list-icon">${product.icon}</div>
+                            <div class="product-list-details">
+                                <div class="product-list-name">${product.name}</div>
+                                <div class="product-list-price">${formatPrice(product.price)} | ${trans.discount}: ${product.discount}% | ${trans.bonus}: ${product.bonus}%</div>
+                                <div style="font-size: 12px; color: #999;">${trans[category]}</div>
+                            </div>
+                        </div>
+                        <div class="product-list-actions">
+                            <button class="delete-btn" onclick="deleteProduct('${category}', ${index})">${trans.delete}</button>
+                        </div>
+                    `;
+                    list.appendChild(item);
+                });
+            }
+        }
+
+        function filterProducts() {
+            renderProductsList();
+        }
+
+        function updateBuyerStats() {
+            // Foydalanuvchi ma'lumotlarini ko'rsatish
+            if (currentUser) {
+                document.getElementById('userName').textContent = currentUser.name;
+                document.getElementById('userEmail').textContent = currentUser.email;
+                
+                // Buyurtmalar sonini hisoblash (localStorage'dan)
+                const userOrders = JSON.parse(localStorage.getItem('userOrders')) || [];
+                const userOrderCount = userOrders.filter(order => order.userEmail === currentUser.email).length;
+                document.getElementById('userOrders').textContent = userOrderCount;
+                
+                // Foydalanuvchi ma'lumotlarini ko'rsatish
+                const statsContent = document.getElementById('buyerStatsContent');
+                statsContent.innerHTML = `
+                    <div style="margin-bottom: 20px;">
+                        <h3 style="color: #667eea; margin-bottom: 15px;">Shaxsiy Ma'lumotlar</h3>
+                        <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin-bottom: 15px;">
+                            <h4 style="color: #667eea; margin-bottom: 10px;">Profil Ma'lumotlari</h4>
+                            <p><strong>To'liq ism:</strong> ${currentUser.name}</p>
+                            <p><strong>Email manzil:</strong> ${currentUser.email}</p>
+                            <p><strong>Ro'yxatdan o'tgan sana:</strong> ${new Date().toLocaleDateString()}</p>
+                            <p><strong>Jami buyurtmalar:</strong> ${userOrderCount}</p>
+                        </div>
+                        <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin-bottom: 15px;">
+                            <h4 style="color: #667eea; margin-bottom: 10px;">Account Sozlamalari</h4>
+                            <p><strong>Hozirgi til:</strong> ${currentLang === 'uz' ? 'O\'zbek' : currentLang === 'ru' ? 'Rus' : 'Ingliz'}</p>
+                            <p><strong>Hozirgi valyuta:</strong> ${currentCurrency === 'uzs' ? 'UZS' : currentCurrency === 'rub' ? 'RUB' : 'USD'}</p>
+                            <button class="admin-btn" onclick="logout()" style="margin-top: 10px;">Accountdan Chiqish</button>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function renderBuyerProductsList() {
+            const list = document.getElementById('buyerProductsList');
+            list.innerHTML = '';
+            
+            if (currentUser) {
+                // Foydalanuvchi buyurtmalarini localStorage'dan olish
+                const userOrders = JSON.parse(localStorage.getItem('userOrders')) || [];
+                const currentUserOrders = userOrders.filter(order => order.userEmail === currentUser.email);
+                
+                if (currentUserOrders.length === 0) {
+                    list.innerHTML = `
+                        <div style="text-align: center; padding: 40px; color: #999;">
+                            <h4>Hozircha buyurtmalar yo'q</h4>
+                            <p>Birinchi buyurtmangizni berish uchun mahsulotlar bo'limiga o'ting!</p>
+                        </div>
+                    `;
+                } else {
+                    currentUserOrders.forEach((order, index) => {
+                        const item = document.createElement('div');
+                        item.className = 'product-list-item';
+                        item.innerHTML = `
+                            <div class="product-list-info">
+                                <div class="product-list-icon">🛍️</div>
+                                <div class="product-list-details">
+                                    <div class="product-list-name">Buyurtma #${index + 1}</div>
+                                    <div class="product-list-price">Jami: ${formatPrice(order.total)}</div>
+                                    <div style="font-size: 12px; color: #999;">Sana: ${new Date(order.date).toLocaleDateString()}</div>
+                                    <div style="font-size: 12px; color: #999;">Mahsulotlar: ${order.items.length} ta</div>
+                                </div>
+                            </div>
+                            <div class="product-list-actions">
+                                <button class="edit-btn" onclick="viewOrderDetails(${index})">Batafsil</button>
+                            </div>
+                        `;
+                        list.appendChild(item);
+                    });
+                }
+            }
+        }
+
+        function filterBuyerProducts() {
+            renderBuyerProductsList();
+        }
+
+        function viewOrderDetails(orderIndex) {
+            if (currentUser) {
+                const userOrders = JSON.parse(localStorage.getItem('userOrders')) || [];
+                const currentUserOrders = userOrders.filter(order => order.userEmail === currentUser.email);
+                const order = currentUserOrders[orderIndex];
+                
+                if (order) {
+                    let itemsList = '';
+                    order.items.forEach(item => {
+                        itemsList += `• ${item.name} - ${formatPrice(item.finalPrice)}\n`;
+                    });
+                    
+                    alert(`
+Buyurtma #${orderIndex + 1}
+Sana: ${new Date(order.date).toLocaleDateString()}
+Holati: ${order.status}
+Jami: ${formatPrice(order.total)}
+
+Mahsulotlar:
+${itemsList}
+                    `);
+                }
+            }
+        }
+
+        function deleteProduct(category, index) {
+            if (confirm(translations[currentLang].confirmDelete)) {
+                products[category].splice(index, 1);
+                showSuccessMessage(translations[currentLang].productDeleted);
+                renderProductsList();
+            }
+        }
+
+        function showSuccessMessage(message) {
+            const msg = document.getElementById('successMessage');
+            msg.textContent = message;
+            msg.classList.add('show');
+            setTimeout(() => {
+                msg.classList.remove('show');
+            }, 3000);
+        }
+
+        function logout() {
+            currentUser = null;
+            username = 'Foydalanuvchi';
+            localStorage.removeItem('currentUser');
+            document.getElementById('authModal').classList.add('active');
+            showLogin();
+        }
+
+        document.getElementById('langSelect').addEventListener('change', updateLanguage);
+        document.getElementById('currencySelect').addEventListener('change', updateCurrency);
+        document.getElementById('adminPassword').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') loginAdmin();
+        });
+        document.getElementById('loginPassword').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') loginUser();
+        });
+        document.getElementById('registerConfirmPassword').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') registerUser();
+        });
+
+        // Qidiruv va filtrlash funksiyalari
+        function searchProducts() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const category = currentCategory;
+            
+            if (searchTerm === '') {
+                filteredProducts = [...products[category]];
+            } else {
+                filteredProducts = products[category].filter(product => 
+                    product.name.toLowerCase().includes(searchTerm)
+                );
+                
+                // Analytics tracking
+                trackSearch(searchTerm);
+            }
+            
+            applyPriceFilter();
+            renderProducts(category);
+        }
+
+        function filterByPrice(priceRange) {
+            currentPriceFilter = priceRange;
+            
+            // Filter tugmalarini yangilash
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            applyPriceFilter();
+            renderProducts(currentCategory);
+        }
+
+        function applyPriceFilter() {
+            if (currentPriceFilter === 'all') {
+                return;
+            }
+            
+            const category = currentCategory;
+            let filtered = [...filteredProducts];
+            
+            switch(currentPriceFilter) {
+                case 'low':
+                    filtered = filtered.filter(product => product.price < 500000);
+                    break;
+                case 'medium':
+                    filtered = filtered.filter(product => product.price >= 500000 && product.price < 2000000);
+                    break;
+                case 'high':
+                    filtered = filtered.filter(product => product.price >= 2000000);
+                    break;
+            }
+            
+            filteredProducts = filtered;
+        }
+
+        function sortProducts() {
+            const sortBy = document.getElementById('sortSelect').value;
+            const category = currentCategory;
+            
+            let sorted = [...filteredProducts];
+            
+            switch(sortBy) {
+                case 'name':
+                    sorted.sort((a, b) => a.name.localeCompare(b.name));
+                    break;
+                case 'price-low':
+                    sorted.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-high':
+                    sorted.sort((a, b) => b.price - a.price);
+                    break;
+                case 'discount':
+                    sorted.sort((a, b) => b.discount - a.discount);
+                    break;
+            }
+            
+            filteredProducts = sorted;
+            renderProducts(category);
+        }
+
+        // Yetkazib berish tizimi funksiyalari
+        function showDeliveryModal() {
+            if (cart.length === 0) {
+                alert(translations[currentLang].emptyCart);
+                return;
+            }
+            
+            if (!currentUser) {
+                alert('Buyurtma berish uchun avval ro\'yxatdan o\'ting!');
+                return;
+            }
+            
+            // Bugungi sanani minimum sifatida o'rnatish
+            const today = new Date().toISOString().split('T')[0];
+            const deliveryDateElement = document.getElementById('deliveryDate');
+            const pickupDateElement = document.getElementById('pickupDate');
+            
+            if (deliveryDateElement) {
+                deliveryDateElement.min = today;
+            }
+            if (pickupDateElement) {
+                pickupDateElement.min = today;
+            }
+            
+            // Yetkazib berish xulosasini yangilash
+            updateDeliverySummary();
+            
+            const deliveryModalElement = document.getElementById('deliveryModal');
+            const cartModalElement = document.getElementById('cartModal');
+            
+            if (deliveryModalElement) {
+                deliveryModalElement.classList.add('active');
+            }
+            if (cartModalElement) {
+                cartModalElement.classList.remove('active');
+            }
+        }
+
+        function closeDeliveryModal() {
+            const deliveryModalElement = document.getElementById('deliveryModal');
+            const cartModalElement = document.getElementById('cartModal');
+            
+            if (deliveryModalElement) {
+                deliveryModalElement.classList.remove('active');
+            }
+            if (cartModalElement) {
+                cartModalElement.classList.add('active');
+            }
+            
+            // Reset forms
+            document.querySelectorAll('.delivery-form').forEach(form => form.classList.remove('active'));
+            document.querySelectorAll('.delivery-option').forEach(option => option.classList.remove('selected'));
+            selectedDeliveryMethod = '';
+            selectedPickupLocation = '';
+        }
+
+        function selectDeliveryMethod(method) {
+            selectedDeliveryMethod = method;
+            
+            // Update UI
+            document.querySelectorAll('.delivery-option').forEach(option => option.classList.remove('selected'));
+            document.querySelectorAll('.delivery-form').forEach(form => form.classList.remove('active'));
+            
+            const clickedOption = event.target.closest('.delivery-option');
+            if (clickedOption) {
+                clickedOption.classList.add('selected');
+            }
+            
+            const formElement = document.getElementById(method + 'Form');
+            if (formElement) {
+                formElement.classList.add('active');
+            }
+            
+            // Yetkazib berish narxini yangilash
+            updateDeliveryCost();
+            updateDeliverySummary();
+        }
+
+        function selectPickupLocation(location) {
+            selectedPickupLocation = location;
+            
+            // Update UI
+            document.querySelectorAll('.pickup-location').forEach(loc => loc.classList.remove('selected'));
+            const clickedLocation = event.target.closest('.pickup-location');
+            if (clickedLocation) {
+                clickedLocation.classList.add('selected');
+            }
+        }
+
+        function updateDeliveryCost() {
+            const regionElement = document.getElementById('deliveryRegion');
+            const region = regionElement ? regionElement.value : '';
+            
+            switch(selectedDeliveryMethod) {
+                case 'home':
+                    if (region === 'tashkent') {
+                        deliveryCost = 15000;
+                    } else if (['samarkand', 'bukhara', 'namangan', 'andijan', 'fergana'].includes(region)) {
+                        deliveryCost = 25000;
+                    } else {
+                        deliveryCost = 35000;
+                    }
+                    break;
+                case 'pickup':
+                    deliveryCost = 0;
+                    break;
+                case 'express':
+                    deliveryCost = 25000;
+                    break;
+                default:
+                    deliveryCost = 0;
+            }
+            
+            updateDeliverySummary();
+        }
+
+        function updateDeliverySummary() {
+            const productsTotal = cart.reduce((sum, item) => sum + (item.finalPrice * (item.quantity || 1)), 0);
+            const totalAmount = productsTotal + deliveryCost;
+            
+            const productsTotalElement = document.getElementById('productsTotalPrice');
+            const deliveryCostElement = document.getElementById('deliveryCostPrice');
+            const totalAmountElement = document.getElementById('totalAmountPrice');
+            
+            if (productsTotalElement) {
+                productsTotalElement.textContent = formatPrice(productsTotal);
+            }
+            if (deliveryCostElement) {
+                deliveryCostElement.textContent = deliveryCost === 0 ? 'Bepul' : formatPrice(deliveryCost);
+            }
+            if (totalAmountElement) {
+                totalAmountElement.textContent = formatPrice(totalAmount);
+            }
+        }
+
+        function proceedToPayment() {
+            if (!selectedDeliveryMethod) {
+                alert('Yetkazib berish usulini tanlang!');
+                return;
+            }
+            
+            // Validatsiya
+            if (selectedDeliveryMethod === 'home') {
+                const regionElement = document.getElementById('deliveryRegion');
+                const districtElement = document.getElementById('deliveryDistrict');
+                const streetElement = document.getElementById('deliveryStreet');
+                const phoneElement = document.getElementById('deliveryPhone');
+                const dateElement = document.getElementById('deliveryDate');
+                
+                const region = regionElement ? regionElement.value : '';
+                const district = districtElement ? districtElement.value.trim() : '';
+                const street = streetElement ? streetElement.value.trim() : '';
+                const phone = phoneElement ? phoneElement.value.trim() : '';
+                const date = dateElement ? dateElement.value : '';
+                
+                if (!region || !district || !street || !phone || !date) {
+                    alert('Barcha maydonlarni to\'ldiring!');
+                    return;
+                }
+                
+                if (!validatePhoneNumber(phone)) {
+                    alert('To\'g\'ri telefon raqamini kiriting (+998901234567)');
+                    return;
+                }
+            } else if (selectedDeliveryMethod === 'pickup') {
+                if (!selectedPickupLocation) {
+                    alert('Do\'kon manzilini tanlang!');
+                    return;
+                }
+                
+                const dateElement = document.getElementById('pickupDate');
+                const date = dateElement ? dateElement.value : '';
+                if (!date) {
+                    alert('Olib ketish sanasini tanlang!');
+                    return;
+                }
+            } else if (selectedDeliveryMethod === 'express') {
+                const addressElement = document.getElementById('expressAddress');
+                const phoneElement = document.getElementById('expressPhone');
+                
+                const address = addressElement ? addressElement.value.trim() : '';
+                const phone = phoneElement ? phoneElement.value.trim() : '';
+                
+                if (!address || !phone) {
+                    alert('Barcha maydonlarni to\'ldiring!');
+                    return;
+                }
+                
+                if (!validatePhoneNumber(phone)) {
+                    alert('To\'g\'ri telefon raqamini kiriting (+998901234567)');
+                    return;
+                }
+            }
+            
+            // To'lov modaliga o'tish
+            const deliveryModalElement = document.getElementById('deliveryModal');
+            const paymentModalElement = document.getElementById('paymentModal');
+            
+            if (deliveryModalElement) {
+                deliveryModalElement.classList.remove('active');
+            }
+            if (paymentModalElement) {
+                paymentModalElement.classList.add('active');
+            }
+        }
+
+        // To'lov tizimi funksiyalari
+        let selectedPaymentMethod = '';
+
+        function showPaymentModal() {
+            if (cart.length === 0) {
+                alert(translations[currentLang].emptyCart);
+                return;
+            }
+            
+            if (!currentUser) {
+                alert('Buyurtma berish uchun avval ro\'yxatdan o\'ting!');
+                return;
+            }
+            
+            const paymentModalElement = document.getElementById('paymentModal');
+            const cartModalElement = document.getElementById('cartModal');
+            
+            if (paymentModalElement) {
+                paymentModalElement.classList.add('active');
+            }
+            if (cartModalElement) {
+                cartModalElement.classList.remove('active');
+            }
+        }
+
+        function closePaymentModal() {
+            const paymentModalElement = document.getElementById('paymentModal');
+            const cartModalElement = document.getElementById('cartModal');
+            
+            if (paymentModalElement) {
+                paymentModalElement.classList.remove('active');
+            }
+            if (cartModalElement) {
+                cartModalElement.classList.add('active');
+            }
+            
+            // Reset forms
+            document.querySelectorAll('.payment-form').forEach(form => form.classList.remove('active'));
+            document.querySelectorAll('.payment-method').forEach(method => method.classList.remove('selected'));
+            selectedPaymentMethod = '';
+        }
+
+        function selectPaymentMethod(method) {
+            selectedPaymentMethod = method;
+            
+            // Update UI
+            document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('selected'));
+            document.querySelectorAll('.payment-form').forEach(f => f.classList.remove('active'));
+            
+            const clickedMethod = event.target.closest('.payment-method');
+            if (clickedMethod) {
+                clickedMethod.classList.add('selected');
+            }
+            
+            const formElement = document.getElementById(method + 'Form');
+            if (formElement) {
+                formElement.classList.add('active');
+            }
+        }
+
+        function processPayPalPayment() {
+            const total = cart.reduce((sum, item) => sum + (item.finalPrice * (item.quantity || 1)), 0) + deliveryCost;
+            
+            // Simulate PayPal payment
+            alert(`PayPal orqali ${formatPrice(total)} to'lov qilindi!\nBuyurtma muvaffaqiyatli qabul qilindi!`);
+            completeOrder('PayPal');
+        }
+
+        function processClickPayment() {
+            if (!checkRateLimit()) return;
+            
+            const phone = sanitizeInput(document.getElementById('clickPhone').value.trim());
+            const total = cart.reduce((sum, item) => sum + (item.finalPrice * (item.quantity || 1)), 0) + deliveryCost;
+            
+            if (!phone) {
+                alert('Telefon raqamni kiriting!');
+                return;
+            }
+            
+            if (!validatePhoneNumber(phone)) {
+                alert('To\'g\'ri telefon raqamini kiriting (+998901234567)');
+                return;
+            }
+            
+            // Simulate Click payment
+            alert(`Click orqali ${formatPrice(total)} to'lov qilindi!\nTelefon: ${phone}\nBuyurtma muvaffaqiyatli qabul qilindi!`);
+            completeOrder('Click');
+        }
+
+        function processPaymePayment() {
+            if (!checkRateLimit()) return;
+            
+            const phone = sanitizeInput(document.getElementById('paymePhone').value.trim());
+            const total = cart.reduce((sum, item) => sum + (item.finalPrice * (item.quantity || 1)), 0) + deliveryCost;
+            
+            if (!phone) {
+                alert('Telefon raqamni kiriting!');
+                return;
+            }
+            
+            if (!validatePhoneNumber(phone)) {
+                alert('To\'g\'ri telefon raqamini kiriting (+998901234567)');
+                return;
+            }
+            
+            // Simulate Payme payment
+            alert(`Payme orqali ${formatPrice(total)} to'lov qilindi!\nTelefon: ${phone}\nBuyurtma muvaffaqiyatli qabul qilindi!`);
+            completeOrder('Payme');
+        }
+
+        function processCashPayment() {
+            if (!checkRateLimit()) return;
+            
+            const address = sanitizeInput(document.getElementById('deliveryAddress').value.trim());
+            const total = cart.reduce((sum, item) => sum + (item.finalPrice * (item.quantity || 1)), 0) + deliveryCost;
+            
+            if (!address) {
+                alert('Yetkazib berish manzilini kiriting!');
+                return;
+            }
+            
+            if (address.length < 10) {
+                alert('Manzil kamida 10 ta belgi bo\'lishi kerak');
+                return;
+            }
+            
+            // Simulate cash payment
+            alert(`Naqd pul bilan ${formatPrice(total)} to'lov!\nManzil: ${address}\nBuyurtma muvaffaqiyatli qabul qilindi!`);
+            completeOrder('Naqd pul', address);
+        }
+
+        function completeOrder(paymentMethod, address = '') {
+            const userOrders = JSON.parse(localStorage.getItem('userOrders')) || [];
+            const productsTotal = cart.reduce((sum, item) => sum + (item.finalPrice * (item.quantity || 1)), 0);
+            const total = productsTotal + deliveryCost;
+            
+            // Yetkazib berish ma'lumotlarini yig'ish
+            let deliveryInfo = {};
+            
+            if (selectedDeliveryMethod === 'home') {
+                const regionElement = document.getElementById('deliveryRegion');
+                const districtElement = document.getElementById('deliveryDistrict');
+                const streetElement = document.getElementById('deliveryStreet');
+                const phoneElement = document.getElementById('deliveryPhone');
+                const dateElement = document.getElementById('deliveryDate');
+                const timeElement = document.getElementById('deliveryTime');
+                const notesElement = document.getElementById('deliveryNotes');
+                
+                deliveryInfo = {
+                    method: 'Uyga yetkazib berish',
+                    region: regionElement ? regionElement.value : '',
+                    district: districtElement ? districtElement.value : '',
+                    street: streetElement ? streetElement.value : '',
+                    phone: phoneElement ? phoneElement.value : '',
+                    date: dateElement ? dateElement.value : '',
+                    time: timeElement ? timeElement.value : '',
+                    notes: notesElement ? notesElement.value : '',
+                    cost: deliveryCost
+                };
+            } else if (selectedDeliveryMethod === 'pickup') {
+                const locationNames = {
+                    'tashkent-center': 'Toshkent Markaziy Do\'kon',
+                    'tashkent-north': 'Toshkent Shimoliy Do\'kon',
+                    'samarkand': 'Samarqand Do\'kon',
+                    'bukhara': 'Buxoro Do\'kon'
+                };
+                
+                const dateElement = document.getElementById('pickupDate');
+                const timeElement = document.getElementById('pickupTime');
+                
+                deliveryInfo = {
+                    method: 'Do\'kondan olib ketish',
+                    location: locationNames[selectedPickupLocation] || 'Tanlanmagan',
+                    date: dateElement ? dateElement.value : '',
+                    time: timeElement ? timeElement.value : '',
+                    cost: 0
+                };
+            } else if (selectedDeliveryMethod === 'express') {
+                const addressElement = document.getElementById('expressAddress');
+                const phoneElement = document.getElementById('expressPhone');
+                const timeElement = document.getElementById('expressTime');
+                
+                deliveryInfo = {
+                    method: 'Tezkor yetkazib berish',
+                    address: addressElement ? addressElement.value : '',
+                    phone: phoneElement ? phoneElement.value : '',
+                    time: timeElement ? timeElement.value : '',
+                    cost: deliveryCost
+                };
+            }
+            
+            const newOrder = {
+                userEmail: currentUser.email,
+                userName: currentUser.name,
+                items: [...cart],
+                productsTotal: productsTotal,
+                deliveryCost: deliveryCost,
+                total: total,
+                date: new Date().toISOString(),
+                status: 'Yangi',
+                paymentMethod: paymentMethod,
+                deliveryInfo: deliveryInfo
+            };
+            
+            userOrders.push(newOrder);
+            localStorage.setItem('userOrders', JSON.stringify(userOrders));
+            
+            cart = [];
+            updateCartCount();
+            
+            const paymentModalElement = document.getElementById('paymentModal');
+            const cartModalElement = document.getElementById('cartModal');
+            
+            if (paymentModalElement) {
+                paymentModalElement.classList.remove('active');
+            }
+            if (cartModalElement) {
+                cartModalElement.classList.remove('active');
+            }
+            
+            // Email xabarnoma yuborish
+            sendOrderConfirmation(newOrder);
+            
+            // Show success message
+            setTimeout(() => {
+                alert(`🎉 ${username}, buyurtmangiz muvaffaqiyatli qabul qilindi!\nTo'lov usuli: ${paymentMethod}\nJami: ${formatPrice(total)}\n\nEmail xabarnoma yuborildi!`);
+            }, 500);
+            
+            // Analytics tracking
+            trackEvent('purchase', {
+                transaction_id: newOrder.date,
+                value: total,
+                currency: currentCurrency,
+                payment_method: paymentMethod
+            });
+        }
+
+        // Analytics funksiyalari
+        function trackEvent(eventName, parameters = {}) {
+            if (typeof gtag !== 'undefined') {
+                gtag('event', eventName, parameters);
+            }
+            console.log('Analytics Event:', eventName, parameters);
+        }
+
+        function trackPageView(pageName) {
+            if (typeof gtag !== 'undefined') {
+                gtag('event', 'page_view', {
+                    page_title: pageName,
+                    page_location: window.location.href
+                });
+            }
+        }
+
+        // Email xabarnomalar tizimi
+        function sendOrderConfirmation(order) {
+            const emailContent = `
+                Hurmatli ${order.userName}!
+                
+                Buyurtmangiz muvaffaqiyatli qabul qilindi.
+                
+                Buyurtma raqami: #${order.date}
+                Sana: ${new Date(order.date).toLocaleDateString()}
+                To'lov usuli: ${order.paymentMethod}
+                Jami summa: ${formatPrice(order.total)}
+                
+                Mahsulotlar:
+                ${order.items.map(item => `- ${item.name}: ${formatPrice(item.finalPrice)}`).join('\n')}
+                
+                Rahmat!
+                Oson Market jamoasi
+            `;
+            
+            // Simulate email sending
+            console.log('Email sent:', emailContent);
+            trackEvent('email_sent', {
+                email_type: 'order_confirmation',
+                order_id: order.date
+            });
+        }
+
+        // Mahsulot ko'rish tracking
+        function trackProductView(productName, category) {
+            trackEvent('view_item', {
+                item_name: productName,
+                item_category: category
+            });
+        }
+
+        // Savatga qo'shish tracking
+        function trackAddToCart(productName, category, price) {
+            trackEvent('add_to_cart', {
+                item_name: productName,
+                item_category: category,
+                value: price,
+                currency: currentCurrency
+            });
+        }
+
+        // Foydalanuvchi qidiruv tracking
+        function trackSearch(searchTerm) {
+            trackEvent('search', {
+                search_term: searchTerm
+            });
+        }
+
+        // Xavfsizlik va validatsiya funksiyalari
+        function sanitizeInput(input) {
+            return input.replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
+                       .replace(/[<>]/g, '');
+        }
+
+        function validatePhoneNumber(phone) {
+            const phoneRegex = /^\+998[0-9]{9}$/;
+            return phoneRegex.test(phone);
+        }
+
+        function validateEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        function validatePassword(password) {
+            return password.length >= 6;
+        }
+
+        function validatePrice(price) {
+            return !isNaN(price) && price > 0;
+        }
+
+        // CSRF token generatsiya
+        function generateCSRFToken() {
+            return Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
+        }
+
+        // Rate limiting
+        let requestCount = 0;
+        let lastRequestTime = Date.now();
+
+        function checkRateLimit() {
+            const now = Date.now();
+            if (now - lastRequestTime > 60000) { // 1 minute
+                requestCount = 0;
+                lastRequestTime = now;
+            }
+            
+            if (requestCount > 100) { // 100 requests per minute
+                alert('Juda ko\'p so\'rov yuborildi. Iltimos, biroz kutib turing.');
+                return false;
+            }
+            
+            requestCount++;
+            return true;
+        }
+
+        // Input validatsiya
+        function validateForm(formData) {
+            const errors = [];
+            
+            if (formData.name && formData.name.length < 2) {
+                errors.push('Ism kamida 2 ta belgi bo\'lishi kerak');
+            }
+            
+            if (formData.email && !validateEmail(formData.email)) {
+                errors.push('To\'g\'ri email manzilini kiriting');
+            }
+            
+            if (formData.phone && !validatePhoneNumber(formData.phone)) {
+                errors.push('To\'g\'ri telefon raqamini kiriting (+998901234567)');
+            }
+            
+            if (formData.password && !validatePassword(formData.password)) {
+                errors.push('Parol kamida 6 ta belgi bo\'lishi kerak');
+            }
+            
+            if (formData.price && !validatePrice(formData.price)) {
+                errors.push('Narx musbat son bo\'lishi kerak');
+            }
+            
+            return errors;
+        }
+    </script>
+</body>
+</html>
